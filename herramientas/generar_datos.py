@@ -1,4 +1,5 @@
-"""Genera los datos del buscador (datos/plazas.json y datos/plazas.js) a partir de los CSV.
+"""Genera los datos del buscador (datos/plazas.json y datos/plazas.js) a partir de los CSV,
+el resumen por comunidad (datos/resumen_ccaa.csv) y la tabla del documento de situación.
 
 Uso: python herramientas/generar_datos.py
 
@@ -11,9 +12,12 @@ documentacion/esquema-datos.md.
 import csv
 import json
 import re
+import sys
 import unicodedata
 from datetime import date
 from pathlib import Path
+
+from resumen import CUERPOS_CORTO, resumir, tabla_situacion, validar
 
 RAIZ = Path(__file__).resolve().parent.parent
 DATOS = RAIZ / "datos"
@@ -25,21 +29,6 @@ CUERPOS = {
     "0513": "Catedráticos de Artes Plásticas y Diseño",
     "0591": "Profesores Técnicos de Formación Profesional",
     "0593": "Catedráticos de Música y Artes Escénicas",
-}
-CUERPOS_CORTO = {
-    "0510": "Inspección",
-    "0511": "Catedráticos de Secundaria",
-    "0512": "Catedráticos de EOI",
-    "0513": "Catedráticos de Artes Plásticas",
-    "0590": "Secundaria",
-    "0591": "Profesores Técnicos de FP",
-    "0592": "Escuelas Oficiales de Idiomas",
-    "0593": "Catedráticos de Música",
-    "0594": "Música y Artes Escénicas",
-    "0595": "Artes Plásticas y Diseño",
-    "0596": "Maestros de Taller",
-    "0597": "Maestros",
-    "0598": "FP (sectores singulares)",
 }
 # El buscador solo distingue tres estados. Anuncio, borrador, acuerdo en mesa y OEP son
 # todos previsión de una convocatoria futura ("previsto"); lo que fue se guarda en "fase".
@@ -211,15 +200,6 @@ for r in filas_plazas:
                     r["especialidad"].strip(), r["idioma"].strip(), n if n else None,
                     r["nota"].strip(), r["fuente"], turnos, desglose))
 
-# 2025: el total por comunidad, solo donde no hay reparto por especialidad
-con_detalle = {(r["fila"], r["anio"]) for r in filas_plazas} | {(comunidad(r["fila"]), r["anio"]) for r in filas_plazas}
-for r in leer("resumen_ccaa.csv"):
-    n = entero(r["plazas_2025"])
-    if not n or (r["comunidad"], "2025") in con_detalle:
-        continue
-    nota = f"Total de la convocatoria de 2025 ({r['cuerpos_2025']})" if r["cuerpos_2025"] else "Total de la convocatoria de 2025"
-    anadir(registro(r["comunidad"], 2025, ("convocada", None), None, "", "", "", n, nota, ""))
-
 # Si una especialidad sin código se llama igual que otra que sí lo trae en otra convocatoria
 # (y ese nombre solo tiene un código), se le pone ese código para que se agrupen al buscar.
 codigos_vistos = {}
@@ -241,6 +221,29 @@ texto = json.dumps(salida, ensure_ascii=False, indent=1)
 (DATOS / "plazas.js").write_text(
     "// Generado con herramientas/generar_datos.py. No editar a mano.\n"
     f"window.BUSCAOPOS_DATOS = {texto};\n", encoding="utf-8")
+
+# Resumen por comunidad y año: se calcula de las filas; la nota es lo único escrito a mano.
+notas = leer("notas_ccaa.csv")
+errores = validar(filas_plazas, notas)
+if errores:
+    sys.exit("No se ha generado nada:\n- " + "\n- ".join(errores))
+nota_de = {(n["comunidad"], int(n["anio"])): n["nota"].strip() for n in notas}
+resumen = resumir(filas_plazas)
+with open(DATOS / "resumen_ccaa.csv", "w", encoding="utf-8-sig", newline="") as f:
+    w = csv.writer(f, delimiter=";")
+    w.writerow(["comunidad", "anio", "plazas", "estado", "cuerpos", "nota"])
+    for (ccaa, anio), r in sorted(resumen.items()):
+        w.writerow([ccaa, anio, r["plazas"] or "", r["estado"], ", ".join(r["cuerpos"]), nota_de.get((ccaa, anio), "")])
+
+# Tabla del documento de situación, entre sus dos marcas
+doc = RAIZ / "documentacion" / "situacion-por-comunidades.md"
+texto_doc = doc.read_bytes().decode("utf-8")
+ini, fin = "<!-- tabla generada: inicio -->", "<!-- tabla generada: fin -->"
+a, b = texto_doc.index(ini) + len(ini), texto_doc.index(fin)
+nl = "\r\n" if "\r\n" in texto_doc else "\n"
+tabla = tabla_situacion(resumen).replace("\n", nl)
+doc.write_bytes((texto_doc[:a] + nl + tabla + nl + texto_doc[b:]).encode("utf-8"))
+
 for anio in sorted({p["anio"] for p in plazas}):
     print(anio, sum(1 for p in plazas if p["anio"] == anio), "registros,",
           sum(p["plazas"] or 0 for p in plazas if p["anio"] == anio), "plazas")

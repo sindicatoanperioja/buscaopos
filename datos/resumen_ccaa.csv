@@ -1,19 +1,106 @@
-comunidad;plazas_2025;cuerpos_2025;plazas_2027;estado_2027;cuerpos_2027;nota_2027
-Andalucía;7808;Maestros, Secundaria, Música, EOI;;Anuncio;Maestros y Secundaria;Sin cifra. 806 de Maestros de la OEP 2026 pendientes
-Aragón;1018;Secundaria y otros;900;Acordada en mesa;Secundaria y otros;Mesa Sectorial 20-10-2026
-Asturias;770;Secundaria y otros;336;OEP publicada;Secundaria;OEP 2025 y 2026, sin reparto por especialidad
-Baleares;567;Secundaria, Maestros y otros;474;Borrador;Secundaria, Maestros y otros;Presentado en mesa 22-10-2026; pruebas desde 17-4-2027
-C. Valenciana;1607;Secundaria y otros;2052;Borrador;Secundaria y otros;Presentado en mesa 29-10-2026 (la oferta suma 2.067 con Inspección)
-Canarias;1362;Maestros, Secundaria, FP;1017;Borrador;Secundaria y FP;Propuesta a los sindicatos 20-11-2026 (OEP 2024-2025), sin reparto
-Cantabria;87;Secundaria y otros;453;Borrador;Secundaria y otros;Nueva propuesta 21-10-2026 (CSIF)
-Castilla y León;767;Maestros;758;Convocada;Maestros;Orden EDU/1273/2026, BOCYL 26-11-2026; plazo hasta 17-12-2026
-Castilla-La Mancha;725;Secundaria, EOI, FP;949;Acordada en mesa;Secundaria, EOI, FP;Mesa Sectorial 20-10-2026
-Cataluña;1100;Secundaria y otros;1140;Convocada;Secundaria, EOI y Maestros;EDF/4211/2026, DOGC 18-11-2026; plazo hasta 2-12-2026
-Ceuta y Melilla;305;Maestros y Secundaria;;Sin datos;;
-Extremadura;279;;805;Borrador;Secundaria y otros;Mesa Sectorial 19-10-2026
-Galicia;1664;Maestros y Secundaria;;Anuncio;;Unas 1.500 (26-10-2026)
-La Rioja;248;Secundaria y FP;273;Acordada;Secundaria, EOI, FP;157 ordinarias + 116 OPE extraordinaria (versión final 4-11-2026)
-Madrid;3122;Secundaria y otros;1269;OEP publicada;Secundaria y otros;Decreto 54/2026 + 8 de la OEP 2025
-Murcia;1595;Secundaria y otros;2000;Anuncio;Secundaria y otros;López Miras, 25-6-2026
-Navarra;529;;722;Convocada;Secundaria, EOI, FP;BON nº 214 de 27-10-2026; 608 castellano y 114 euskera
-País Vasco;1268;Secundaria;1374;Anuncio;Maestros;Convocatoria prevista en noviembre de 2026
+﻿comunidad;anio;plazas;estado;cuerpos;nota
+Andalucía;2022;5825;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Andalucía;2023;6543;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, FP (sectores singulares);
+Andalucía;2024;3026;Convocada;Secundaria, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Andalucía;2025;7924;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Maestros;
+Andalucía;2026;5167;Convocada;Secundaria, Música y Artes Escénicas, FP (sectores singulares);
+Andalucía;2027;806;OEP publicada;Maestros;La Junta ha anunciado que en 2027 irán juntos Maestros y Secundaria, sin cifra. De momento solo cuentan las plazas de Maestros de la OEP 2026 (BOJA 16-2-2026), pendientes de convocar.
+Aragón;2022;979;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Aragón;2023;452;Convocada;Secundaria, Escuelas Oficiales de Idiomas, FP (sectores singulares);
+Aragón;2024;670;Convocada;Secundaria, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Aragón;2025;1018;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, FP (sectores singulares);
+Aragón;2026;308;Convocada;Maestros;
+Aragón;2027;900;Acordada en mesa;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);Reparto aprobado en Mesa Sectorial el 20-10-2026. CSIF y UGT votaron a favor, CGT y STEA en contra y CCOO se abstuvo.
+Asturias;2022;632;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros;
+Asturias;2023;849;Convocada;Secundaria, Escuelas Oficiales de Idiomas;
+Asturias;2024;479;Convocada;Maestros;
+Asturias;2025;770;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, FP (sectores singulares);
+Asturias;2026;566;Convocada;Catedráticos de Música, Maestros;
+Asturias;2027;336;OEP publicada;Secundaria;Cuenta la Secundaria de turno libre de las OEP 2025 y 2026, como STE-CLM y CEN. Quedan fuera las demás plazas de esas ofertas (acceso desde A2, EOI, Música, Artes Plásticas, Maestros de Taller y FP de sectores singulares) porque no está confirmado que se convoquen en 2027
+Baleares;2022;3379;Convocada;Secundaria, Profesores Técnicos de FP, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Baleares;2023;265;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Baleares;2024;252;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Baleares;2025;567;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Baleares;2026;630;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Maestros, FP (sectores singulares);
+Baleares;2027;474;Borrador;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);Borrador presentado en mesa el 22-10-2026, con pruebas desde el 17-4-2027.
+C. Valenciana;2022;8783;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+C. Valenciana;2023;1602;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);
+C. Valenciana;2024;1865;Convocada;Maestros;
+C. Valenciana;2025;2496;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+C. Valenciana;2026;1960;Convocada;Catedráticos de Música, Maestros;
+C. Valenciana;2027;2052;Borrador;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);Borrador presentado en mesa el 29-10-2026. La oferta del Decreto 97/2026 incluye además plazas de Inspección.
+Canarias;2022;4864;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Canarias;2023;1027;Convocada;Catedráticos de Secundaria, Catedráticos de EOI, Catedráticos de Artes Plásticas;
+Canarias;2024;1215;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Canarias;2025;1127;Convocada;Secundaria, Maestros, FP (sectores singulares);
+Canarias;2026;945;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Canarias;2027;1017;Borrador;;Propuesta a los sindicatos en la mesa técnica del 20-11-2026, con plazas de las OEP 2024 y 2025 y sin reparto. En 2027 no habrá Maestros.
+Cantabria;2022;843;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Cantabria;2023;101;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, FP (sectores singulares);
+Cantabria;2024;532;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Maestros, FP (sectores singulares);
+Cantabria;2025;376;Convocada;Maestros;
+Cantabria;2026;237;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Maestros, FP (sectores singulares);
+Cantabria;2027;453;Borrador;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, FP (sectores singulares);Nueva propuesta del 21-10-2026 según CSIF, pendiente de acuerdo.
+Castilla y León;2022;1246;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Castilla y León;2023;1390;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, FP (sectores singulares);
+Castilla y León;2024;1693;Convocada;Secundaria, Maestros, FP (sectores singulares);
+Castilla y León;2025;1386;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Maestros, FP (sectores singulares);
+Castilla y León;2026;1006;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas;
+Castilla y León;2027;758;Convocada;Maestros;Orden EDU/1273/2026 (BOCYL 26-11-2026), solo Maestros. Plazo hasta el 17-12-2026.
+Castilla-La Mancha;2022;1151;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Castilla-La Mancha;2023;801;Convocada;Secundaria, FP (sectores singulares);
+Castilla-La Mancha;2024;1133;Convocada;Maestros;
+Castilla-La Mancha;2025;795;Convocada;Secundaria, FP (sectores singulares);
+Castilla-La Mancha;2026;543;Convocada;Maestros;
+Castilla-La Mancha;2027;949;Acordada en mesa;Secundaria, Escuelas Oficiales de Idiomas, FP (sectores singulares);Reparto aprobado en Mesa Sectorial el 20-10-2026. La OEP 2026 todavía no está en el DOCM. Maestros, en 2028.
+Cataluña;2022;12859;Convocada;Secundaria, Profesores Técnicos de FP, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, Maestros de Taller, Maestros;
+Cataluña;2023;14238;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Cataluña;2024;9344;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Cataluña;2025;495;Convocada;Secundaria;
+Cataluña;2026;1100;Convocada;Secundaria, Artes Plásticas y Diseño, Maestros de Taller, FP (sectores singulares);
+Cataluña;2027;1140;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Maestros;Resolución EDF/4211/2026 (DOGC 18-11-2026). Plazo hasta el 2-12-2026. Siguen sin convocar casi todas las plazas de Maestros aprobadas en las OPE 2024 y 2025.
+Ceuta y Melilla;2022;125;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Maestros, FP (sectores singulares);
+Ceuta y Melilla;2023;126;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Artes Plásticas y Diseño, FP (sectores singulares);
+Ceuta y Melilla;2024;129;Convocada;Maestros;
+Ceuta y Melilla;2025;250;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Maestros, FP (sectores singulares);
+Ceuta y Melilla;2026;171;Convocada;Secundaria, Artes Plásticas y Diseño, Maestros de Taller, FP (sectores singulares);
+Ceuta y Melilla;2027;;Sin datos;;Gestiona el Ministerio de Educación. No hay anuncio, oferta ni convocatoria de 2027.
+Extremadura;2022;822;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Extremadura;2023;529;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, FP (sectores singulares);
+Extremadura;2024;819;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Maestros, FP (sectores singulares);
+Extremadura;2025;279;Convocada;Secundaria, FP (sectores singulares);
+Extremadura;2026;304;Convocada;Maestros;
+Extremadura;2027;805;Borrador;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);Borrador presentado en Mesa Sectorial el 19-10-2026.
+Galicia;2022;3630;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Galicia;2023;125;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Galicia;2024;1732;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Maestros, FP (sectores singulares);
+Galicia;2025;1654;Convocada;Secundaria, Maestros, FP (sectores singulares);
+Galicia;2026;1601;Convocada;Secundaria, Maestros, FP (sectores singulares);
+Galicia;2027;1500;Anuncio;;Anuncio del conselleiro (26-10-2026, presupuestos de 2027). Cifra aproximada, sin cuerpos ni especialidades.
+La Rioja;2022;378;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+La Rioja;2023;313;Convocada;Secundaria, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);
+La Rioja;2024;163;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+La Rioja;2025;248;Convocada;Secundaria, FP (sectores singulares);
+La Rioja;2026;120;Convocada;Maestros;
+La Rioja;2027;273;Acordada;Secundaria, Escuelas Oficiales de Idiomas, FP (sectores singulares);Ordinarias (OEP 2026 y plazas sin adjudicar) más la OPE extraordinaria, según la versión final de la Consejería de 4-11-2026.
+Madrid;2022;4145;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Madrid;2023;3428;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller;
+Madrid;2024;2962;Convocada;Secundaria, Maestros, FP (sectores singulares);
+Madrid;2025;3122;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, FP (sectores singulares);
+Madrid;2026;1756;Convocada;Maestros;
+Madrid;2027;1269;OEP publicada;Secundaria;Decreto 54/2026 más plazas pendientes de la OEP 2025.
+Murcia;2022;1171;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Murcia;2023;579;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);
+Murcia;2024;798;Convocada;Maestros;
+Murcia;2025;1595;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, FP (sectores singulares);
+Murcia;2026;1607;Convocada;Maestros;
+Murcia;2027;2000;Anuncio;;Anuncio de López Miras en el Debate del Estado de la Región (25-6-2026): como mínimo esa cifra, sin reparto.
+Navarra;2022;897;Convocada;Secundaria, Escuelas Oficiales de Idiomas, Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros, FP (sectores singulares);
+Navarra;2024;401;Convocada;Secundaria, Catedráticos de Música, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+Navarra;2025;473;Convocada;Secundaria, Escuelas Oficiales de Idiomas, FP (sectores singulares);
+Navarra;2026;356;Convocada;Catedráticos de Música, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros de Taller, Maestros;
+Navarra;2027;722;Convocada;Secundaria, Escuelas Oficiales de Idiomas, FP (sectores singulares);Resolución 232/2026 (BON nº 214 de 27-10-2026). Castellano y euskera son dos listas distintas.
+País Vasco;2022;3169;Convocada;Secundaria, Profesores Técnicos de FP, Escuelas Oficiales de Idiomas, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros;
+País Vasco;2023;2183;Convocada;Secundaria, Música y Artes Escénicas, Artes Plásticas y Diseño, Maestros, FP (sectores singulares);
+País Vasco;2025;1268;Convocada;Secundaria;
+País Vasco;2027;1374;Anuncio;Maestros;Anuncio del Gobierno Vasco (4-9-2026), solo Maestros. Una web de academias da la convocatoria por publicada, pero no está confirmado en el BOPV. La propuesta de junio que citaba UGT quedó superada.

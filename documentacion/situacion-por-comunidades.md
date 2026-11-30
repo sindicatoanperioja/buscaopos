@@ -9,26 +9,30 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 
 ## Tabla resumen (cifra más alta entre 2025 y 2027)
 
+La tabla la escribe `herramientas/generar_datos.py` a partir de las filas de plazas, con el año de las pruebas. No se toca a mano: se cambian las filas y se vuelve a generar.
+
+<!-- tabla generada: inicio -->
 | Comunidad | Plazas | Año | Fase |
 |---|---|---|---|
-| Andalucía | 7.808 | 2025 | Convocatoria |
-| Madrid | 3.122 | 2025 | Convocatoria ampliada |
-| C. Valenciana | 2.052 | 2027 | OEP |
+| Andalucía | 7.924 | 2025 | Convocatoria |
+| Madrid | 3.122 | 2025 | Convocatoria |
+| C. Valenciana | 2.496 | 2025 | Convocatoria |
 | Murcia | 2.000 | 2027 | Anuncio |
-| Galicia | 1.664 | 2025 | Convocatoria |
+| Galicia | 1.654 | 2025 | Convocatoria |
+| Castilla y León | 1.386 | 2025 | Convocatoria |
 | País Vasco | 1.374 | 2027 | Anuncio |
-| Canarias | 1.362 | 2025 | Convocatoria |
-| Cataluña | 1.140 | 2027 | Convocatoria publicada (DOGC 18-11-2026) |
+| Cataluña | 1.140 | 2027 | Convocatoria |
+| Canarias | 1.127 | 2025 | Convocatoria |
 | Aragón | 1.018 | 2025 | Convocatoria |
-| Castilla-La Mancha | 949 | 2027 | Anuncio |
-| Extremadura | 805 | 2027 | Propuesta en mesa |
+| Castilla-La Mancha | 949 | 2027 | Acordada en mesa |
+| Extremadura | 805 | 2027 | Borrador |
 | Asturias | 770 | 2025 | Convocatoria |
-| Castilla y León | 767 | 2025 | Convocatoria |
-| Navarra | 722 | 2027 | Convocatoria publicada (BON 27-10-2026) |
+| Navarra | 722 | 2027 | Convocatoria |
 | Baleares | 567 | 2025 | Convocatoria |
 | Cantabria | 453 | 2027 | Borrador |
-| Ceuta y Melilla | 305 | 2025 | Convocatoria |
-| La Rioja | 273 | 2027 | OEP + OPE extraordinaria en mesa |
+| La Rioja | 273 | 2027 | Acordada |
+| Ceuta y Melilla | 250 | 2025 | Convocatoria |
+<!-- tabla generada: fin -->
 
 ## Detalle por comunidad
 
@@ -45,7 +49,7 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 
 ### Asturias
 - 2025: convocatoria (Resolución 24-1-2025) de 770 plazas, casi todas de Secundaria (679 Secundaria, 58 FP singulares, 9 EOI, 4 Música, 20 otros, según la tabla del Ministerio).
-- 2027: OEP 2026 (Acuerdo 29-6-2026, BOPA 6-7-2026) de 310 plazas: Maestros 111, Secundaria 165, FP singulares 16, acceso A2 a Secundaria 18. Más la OEP 2025 (BOPA nº 249, 29-12-2025) con 171 de Secundaria. STE-CLM y CEN cuentan 336 de Secundaria para 2027 (165 + 171); CSIF prevé 199 (165 + 18 + 16).
+- 2027: OEP 2026 (Acuerdo 29-6-2026, BOPA 6-7-2026) de 310 plazas: Maestros 111, Secundaria 165, FP singulares 16, acceso A2 a Secundaria 18. Más la OEP 2025 (BOPA nº 249, 29-12-2025) con 171 de Secundaria. STE-CLM y CEN cuentan 336 de Secundaria para 2027 (165 + 171); CSIF prevé 199 (165 + 18 + 16). En los datos se cuentan las 336; el resto de las dos ofertas queda fuera de 2027 hasta que se confirme.
 - Fuentes: https://www.campuseducacion.com/blog/oposiciones/comunidades/asturias/reparto-por-especialidades-de-770-plazas-para-oposiciones-2025-en-asturias/amp/ · https://www.ecoem.es/2026/07/14/aprobada-la-oferta-de-empleo-publico-de-2026-para-las-oposiciones-2027-a-los-cuerpos-docentes-con-310-plazas-para-maestros-y-profesores-en-asturias/
 
 ### Baleares

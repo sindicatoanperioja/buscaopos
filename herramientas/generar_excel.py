@@ -1,19 +1,41 @@
-"""Excel comunidad x especialidad a partir de un CSV largo.
-Uso: python generar_excel.py plantilla_excel.xlsx plazas_especialidad_2027.csv estado_ccaa_2027.csv salida.xlsx [notas_excel.txt]
-datos.csv: fila;comunidad;anio;estado;cuerpo;codigo;especialidad;idioma;plazas;libre;reserva;acceso;aprobadas;extra;nota;fuente
-estados.csv: fila;anio;estado;fuente   (una línea por fila de la matriz, aunque no tenga reparto)
+"""Excel comunidad x especialidad de 2027 a partir de los CSV de datos/.
+Uso: python herramientas/generar_excel.py salida/plazas_especialidad_2027.xlsx
+
+El estado de cada fila es el más avanzado de sus plazas (herramientas/resumen.py) y la
+nota sale de datos/notas_ccaa.csv. La hoja Notas junta la fecha de los datos, el texto
+fijo de herramientas/notas_excel.txt y una línea por comunidad.
 """
-import sys, csv, copy, re
+import sys, csv, copy, re, os, unicodedata
+from datetime import date
+from pathlib import Path
 import openpyxl
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
 from openpyxl.utils import get_column_letter
 
-SRC, DATA, ESTADOS, OUT = sys.argv[1:5]
-import os; os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
-src = openpyxl.load_workbook(SRC)
-data = list(csv.DictReader(open(DATA, encoding="utf-8-sig"), delimiter=";"))
-estados = list(csv.DictReader(open(ESTADOS, encoding="utf-8-sig"), delimiter=";"))
-FILAS = [e["fila"] for e in estados]
+from resumen import comunidad, miles, resumir
+
+HERR = Path(__file__).resolve().parent
+DATOS = HERR.parent / "datos"
+ANIO = 2027
+OUT = sys.argv[1] if len(sys.argv) > 1 else str(HERR.parent / "salida" / "plazas_especialidad_2027.xlsx")
+os.makedirs(os.path.dirname(os.path.abspath(OUT)), exist_ok=True)
+
+
+def leer(nombre):
+    with open(DATOS / nombre, encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f, delimiter=";"))
+
+
+def orden(texto):
+    return unicodedata.normalize("NFKD", texto).encode("ascii", "ignore").decode().lower()
+
+
+src = openpyxl.load_workbook(HERR / "plantilla_excel.xlsx")
+data = [r for r in leer("plazas_especialidad_2027.csv") if "superada" not in r["fila"]]
+nota_de = {n["comunidad"]: n["nota"].strip() for n in leer("notas_ccaa.csv") if n["anio"] == str(ANIO)}
+# Todas las comunidades que salen en los datos, por orden alfabético (Navarra, en sus dos listas)
+FILAS = sorted({r["fila"] for r in data + leer("plazas_convocadas.csv") if "superada" not in r["fila"]}, key=orden)
+CUERPOS_TODOS = {r["cuerpo"].strip().zfill(4) for r in data if r["cuerpo"].strip()}
 
 thin = Side(style="thin", color="FFBFBFBF")
 border = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -71,30 +93,30 @@ for sname, cuerpos in [("Secundaria", None), ("Maestros", {"0597"})]:
     col_of = {key_of(h): 6 + j for j, (h, _) in enumerate(heads)}
 
     ws = out.create_sheet(sname)
-    for i, h in enumerate(["Comunidad", "Año", "Estado", "Fuente", "Total"], 1):
+    for i, h in enumerate(["Comunidad", "Año", "Estado", "Nota", "Total"], 1):
         cp(ws.cell(1, i, h), ws_src.cell(1, 1))
     for j, (h, sc) in enumerate(heads, 6):
         cp(ws.cell(1, j, h), sc)
     last = get_column_letter(5 + len(heads))
     body = ws_src.cell(2, 1)
     plain = ws_src.cell(7, 100) if sname == "Secundaria" else ws_src.cell(2, 6)
-    for i, e in enumerate(estados, 2):
+    # Las filas sin cuerpo (totales de toda la comunidad) van en la hoja Secundaria
+    hoja = resumir(data, por="fila", cuerpos=cuerpos or (CUERPOS_TODOS - {"0597"}) | {""})
+    for i, fila in enumerate(FILAS, 2):
         for c in range(1, 6 + len(heads)):
             cp(ws.cell(i, c), body if c <= 5 else plain)
-        ws.cell(i, 1, e["fila"])
-        mine = [r for r in rows if r["fila"] == e["fila"]]
+        ws.cell(i, 1, fila)
+        mine = [r for r in rows if r["fila"] == fila]
         vals = {}
         for r in mine:
             vals[row_key(r)] = vals.get(row_key(r), 0) + int(r["plazas"])
-        if mine:
-            ws.cell(i, 2, int(mine[0]["anio"]))
-            ws.cell(i, 3, mine[0]["estado"])
-            ws.cell(i, 4, mine[0]["fuente"])
-        elif e.get("estado_" + sname, e["estado"]):
-            est0 = e.get("estado_" + sname, e["estado"])
-            ws.cell(i, 2, int(e["anio"]) if e["anio"] else 2027)
-            ws.cell(i, 3, est0 + (" (sin reparto)" if not est0.startswith(("Sin datos", "No convoca")) else ""))
-            ws.cell(i, 4, e.get("fuente_" + sname, e["fuente"]))
+        res = hoja.get((fila, ANIO))
+        ws.cell(i, 2, ANIO)
+        if res:
+            ws.cell(i, 3, res["estado"] + ("" if mine or res["estado"] == "Sin datos" else " (sin reparto)"))
+        else:
+            ws.cell(i, 3, "Sin plazas previstas")
+        ws.cell(i, 4, nota_de.get(comunidad(fila), ""))
         est = ws.cell(i, 3).value or ""
         for k2, f in ESTADO_FILL.items():
             if est.startswith(k2):
@@ -103,7 +125,7 @@ for sname, cuerpos in [("Secundaria", None), ("Maestros", {"0597"})]:
             ws.cell(i, col_of[k], v)
         ws.cell(i, 5, f"=SUM(F{i}:{last}{i})")
         ws.cell(i, 5).font = Font(name="Calibri", size=9, bold=True)
-    tr = len(estados) + 2
+    tr = len(FILAS) + 2
     tot = ws_src.cell(56, 100) if sname == "Secundaria" else ws_src.cell(126, 6)
     for c in range(1, 6 + len(heads)):
         cp(ws.cell(tr, c), tot)
@@ -140,7 +162,16 @@ for j, w in enumerate([18, 6, 16, 7, 6, 44, 10, 7, 6, 9, 7, 9, 10, 40, 50], 1):
 d.freeze_panes = "A2"; d.auto_filter.ref = f"A1:O{len(data) + 1}"
 
 n = out.create_sheet("Notas", 0)
-notas = open(sys.argv[5], encoding="utf-8").read().strip().split("\n\n") if len(sys.argv) > 5 else []
+hoy = date.today()
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
+notas = [f"Plazas de oposiciones docentes de {ANIO} por comunidad y especialidad. Datos a {hoy.day} de {MESES[hoy.month - 1]} de {hoy.year}. "
+         "Hoja Secundaria: cuerpos 0590 a 0598. Hoja Maestros: cuerpo 0597. Hoja Detalle: todas las filas de origen, "
+         "también las que solo tienen reparto por cuerpos."]
+notas += open(HERR / "notas_excel.txt", encoding="utf-8").read().strip().split("\n\n")
+for (ccaa, anio), r in sorted(resumir(data).items(), key=lambda x: orden(x[0][0])):
+    if anio == ANIO:
+        cifra = f"{miles(r['plazas'])} plazas" if r["plazas"] else "sin cifra"
+        notas.append(f"{ccaa}: {cifra} ({r['estado']}). {nota_de.get(ccaa, '')}".strip())
 n.column_dimensions["A"].width = 120
 for i, t in enumerate(notas, 1):
     c = n.cell(i, 1, t); c.alignment = Alignment(wrap_text=True, vertical="top"); c.font = Font(name="Calibri", size=10)
