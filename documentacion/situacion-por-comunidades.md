@@ -16,9 +16,9 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 | C. Valenciana | 2.052 | 2027 | OEP |
 | Murcia | 2.000 | 2027 | Anuncio |
 | Galicia | 1.664 | 2025 | Convocatoria |
-| Canarias | 1.463 | 2027 | OEP acumuladas |
 | País Vasco | 1.374 | 2027 | Anuncio |
-| Cataluña | 1.100 | 2025 | Convocatoria |
+| Canarias | 1.362 | 2025 | Convocatoria |
+| Cataluña | 1.140 | 2027 | Convocatoria publicada (DOGC 18-11-2026) |
 | Aragón | 1.018 | 2025 | Convocatoria |
 | Castilla-La Mancha | 949 | 2027 | Anuncio |
 | Extremadura | 805 | 2027 | Propuesta en mesa |
@@ -56,8 +56,8 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 
 ### Canarias
 - 2025: convocatoria (Orden 11-4-2025) de 1.362 plazas repartidas en dos años. En 2025 se examinaron 1.127 (Maestros 330, Secundaria 789, FP singulares 8); en 2026, 235 de Secundaria y otros cuerpos.
-- 2027: OEP 2026 (Consejo de Gobierno 18-5-2026, BOC nº 99) de 1.111 plazas: Secundaria 514, Maestros 452, Catedráticos 94, FP 14, EOI 11, Inspección 11 y otros. Secundaria acumulada de las OEP 2024-2026: 483 + 466 + 514 = 1.463. En la mesa técnica del 9-10-2026 (ANPE Canarias) la Consejería dijo que en 2027 no habrá Maestros; sin cifra.
-- Fuentes: https://anpecanarias.es/notices/206013/ · https://www.canarias7.es/sociedad/educacion/canarias-aprueba-1111-plazas-docentes-ope-educacion-20260518160720-nt.html · https://www3.gobiernodecanarias.org/noticias/educacion-convoca-1-362-plazas-docentes-para-los-anos-2025-y-2026/
+- 2027: OEP 2026 (Consejo de Gobierno 18-5-2026, BOC nº 99) de 1.111 plazas: Secundaria 514, Maestros 452, Catedráticos 94, FP 14, EOI 11, Inspección 11 y otros. En la mesa técnica del 9-10-2026 (ANPE Canarias) la Consejería dijo que en 2027 no habrá Maestros. El 20-11-2026 propuso a los sindicatos 1.017 plazas de las OEP 2024 y 2025 en 34 especialidades (30 de Secundaria y 4 de FP singulares), con pruebas en junio de 2027; el reparto está pendiente de negociar.
+- Fuentes: https://www3.gobiernodecanarias.org/noticias/educacion-convoca-1-017-plazas-en-el-procedimiento-de-oposiciones-docentes-de-2027/ · https://anpecanarias.es/notices/206013/ · https://www.canarias7.es/sociedad/educacion/canarias-aprueba-1111-plazas-docentes-ope-educacion-20260518160720-nt.html · https://www3.gobiernodecanarias.org/noticias/educacion-convoca-1-362-plazas-docentes-para-los-anos-2025-y-2026/
 
 ### Cantabria
 - 2025: convocatoria (Orden EDU/12/2025, BOC 2-4-2025) de 87 plazas. Secundaria 79, FP singulares 7, EOI 1.
@@ -72,13 +72,13 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 ### Castilla y León
 - 2025: convocatoria de Maestros (Orden EDU/1268/2024) de 767 plazas.
 - 2026: 1.006 plazas (Orden EDU/2/2026): Secundaria 970, EOI 25, Música 11.
-- 2027: tocan Maestros. OEP 2025 (Acuerdo 52/2025, BOCyL 15-12-2025): 1.138 de turno libre (320 Maestros y 818 de otros cuerpos) y 1.000 de promoción interna a Catedráticos. Falta la OEP 2026. CEN cuenta 758 de Maestros (438 OEP 2024 + 320 OEP 2025); CSIF prevé más de 550.
-- Fuentes: https://www.campuseducacion.com/blog/convocatorias/convocatorias-2025/oposiciones-2025-castilla-y-leon-publicada-convocatoria/amp/ · https://www.csif.es/es/articulo/castillayleon/educacion/96299
+- 2027: convocatoria de Maestros (Orden EDU/1273/2026, BOCYL nº 229 de 26-11-2026) de 758 plazas, 683 libres y 75 de discapacidad, de las OEP 2024 y 2025. Primaria 306, Pedagogía Terapéutica 122, Infantil 102, Inglés 92, Educación Física 62, Audición y Lenguaje 44 y Música 30. Plazo del 27-11 al 17-12-2026; fecha de las pruebas pendiente de resolución.
+- Fuentes: https://bocyl.jcyl.es/boletines/2026/11/26/pdf/BOCYL-D-26112026-229-4.pdf · https://www.campuseducacion.com/blog/convocatorias/convocatorias-2025/oposiciones-2025-castilla-y-leon-publicada-convocatoria/amp/ · https://www.csif.es/es/articulo/castillayleon/educacion/96299
 
 ### Cataluña
 - 2025: concurso-oposición EDF/3865/2025 (DOGC 27-10-2025) de 1.100 plazas, con pruebas en 2026. Secundaria 1.033 (545 libres, 34 reserva, 436 acceso, 18 reserva acceso), FP singulares 34, Artes Plásticas 29, Maestros de Taller 4. Antes, para 2025, se convocaron 495 de Secundaria (EDF/4161/2024, DOGC 27-11-2024).
-- 2027: anuncio de oposiciones de Maestros (consellera Niubó, 23-10-2025). Hay 2.653 plazas de Maestros aprobadas sin convocar (OPE 2024: 1.744; OPE 2025: 909). Nada en el DOGC.
-- Fuentes: https://educacio.gencat.cat/ca/serveis-tramits/treballa-amb-nosaltres/oposicions/personal-docent/concurs-oposicio-ordinari-edf-3865-2025/places-convocades/ · https://www.sindicat.net/2026/03/09/resum-de-la-mesa-sectorial-del-9-de-marc-de-2026/
+- 2027: concurso-oposición EDF/4211/2026 (DOGC nº 9797 de 18-11-2026) de 1.140 plazas: Secundaria 946, EOI 26 y Maestros 168 (solo Inglés, Educación Física y Música). Plazo del 19-11 al 2-12-2026; pruebas a partir de marzo de 2027. Siguen sin convocar la mayoría de las 2.653 plazas de Maestros de las OPE 2024 y 2025.
+- Fuentes: https://web.gencat.cat/es/generalitat/treballar-generalitat/oposicions/funcionari/educacio/convocatoria-edf-4211-2026 · https://educacio.gencat.cat/ca/serveis-tramits/treballa-amb-nosaltres/oposicions/personal-docent/concurs-oposicio-ordinari-edf-3865-2025/places-convocades/ · https://www.sindicat.net/2026/03/09/resum-de-la-mesa-sectorial-del-9-de-marc-de-2026/
 
 ### Ceuta y Melilla (Ministerio)
 - 2025: 305 plazas (Resolución 27-12-2024): Maestros 124 y Secundaria y otros cuerpos 181. Cifras de academias, sin comprobar en el BOE.
@@ -147,6 +147,7 @@ La Rioja 2027 por especialidad (ya aprobadas + OPE extraordinaria = total), seg�
 
 ## Pendiente de revisar
 - Castilla-La Mancha: reparto por especialidades de la Mesa Sectorial del 20-10-2026.
-- País Vasco: convocatoria de Maestros prevista para noviembre de 2026.
-- Murcia, Galicia, Andalucía, Aragón, Baleares, Castilla y León y Cataluña: OEP o cifras de 2027.
+- País Vasco: convocatoria de Maestros prevista para noviembre de 2026. Una web de academias la da por publicada (plazo 24-11 a 22-12-2026), sin confirmar en el BOPV.
+- Canarias: reparto de la propuesta de 1.017 plazas.
+- Murcia, Galicia, Andalucía, Aragón y Baleares: OEP o cifras de 2027.
 - Especialidades del resto de comunidades: de momento solo está el detalle de Navarra.
