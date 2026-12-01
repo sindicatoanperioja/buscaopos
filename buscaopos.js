@@ -37,12 +37,45 @@
   }
 
   /** Los datos de las dos páginas. Hoy vienen de datos/plazas.js; si no está, de datos/plazas.json.
-   *  Cuando haya servidor, basta con que esto devuelva el mismo formato. */
+   *  Siempre devuelve las plazas completas (documentacion/esquema-datos.md), aunque el fichero
+   *  venga en formato ligero. Cuando haya servidor, puede devolver cualquiera de los dos. */
   async function cargar(ruta = "datos/plazas.json") {
-    if (raiz.BUSCAOPOS_DATOS) return raiz.BUSCAOPOS_DATOS;
-    const r = await fetch(ruta);
-    if (!r.ok) throw new Error(`No se han podido cargar los datos (${r.status})`);
-    return r.json();
+    let datos = raiz.BUSCAOPOS_DATOS;
+    if (!datos) {
+      const r = await fetch(ruta);
+      if (!r.ok) throw new Error(`No se han podido cargar los datos (${r.status})`);
+      datos = await r.json();
+    }
+    return { ...datos, plazas: expandir(datos) };
+  }
+
+  // ---------- Formato ligero (lo escribe herramientas/compacto.py) ----------
+  // Convocatorias, cuerpos y requisitos van una vez; cada plaza dice a cuál pertenece.
+  const SIN_CONVOCATORIA = { tipo: "ordinaria", procedimiento: "concurso_oposicion", normativa: null, inicio_plazo: null,
+    fin_plazo: null, fecha_examen: null, observaciones: null, enlace: null };
+
+  /** Plazas completas a partir del formato ligero; si ya vienen completas, las devuelve tal cual. */
+  function expandir(datos) {
+    if (datos.formato !== "compacto") return datos.plazas;
+    const { convocatorias, cuerpos, requisitos } = datos;
+    return datos.plazas.map((p) => {
+      const c = p.conv != null ? convocatorias[p.conv] : SIN_CONVOCATORIA;
+      const cu = p.cuerpo ? cuerpos[p.cuerpo] : null;
+      const propias = p.fuentes || [];
+      const obs = [p.nota, c.observaciones].filter(Boolean).map((o) => (o.endsWith(".") ? o : o + "."));
+      const v = (k) => (p[k] === undefined ? null : p[k]);
+      return {
+        id: p.id, anio: p.anio, comunidad: p.lista.split(" (")[0], lista: p.lista, lista_id: p.lista_id,
+        cuerpo: v("cuerpo"), cuerpo_nombre: cu ? cu[0] : null, cuerpo_corto: cu ? cu[1] : null,
+        codigo: v("codigo"), especialidad: v("especialidad"), idioma: v("idioma"), plazas: v("plazas"),
+        turnos: v("turnos"), desglose: v("desglose"), estado: v("estado"), fase: v("fase"),
+        tipo: c.tipo, normativa: c.normativa, inicio_plazo: c.inicio_plazo, fin_plazo: c.fin_plazo,
+        fecha_examen: c.fecha_examen, requisito_linguistico: v("requisito_linguistico"),
+        requisito_detalle: p.req != null ? requisitos[p.req] : null, procedimiento: c.procedimiento,
+        observaciones: obs.length ? obs.join(" ") : null,
+        fuentes: (c.enlace && !propias.includes(c.enlace) ? [c.enlace] : []).concat(propias),
+      };
+    });
   }
 
   /** Días que faltan desde hoy hasta una fecha "AAAA-MM-DD" (negativo si ya pasó). */
@@ -104,7 +137,7 @@
     return partes.length ? `${pagina}?${partes.join("&")}` : pagina;
   }
 
-  const Buscaopos = { MESES, MESES_CORTOS, ESTADOS, TIPOS, cargar, diasHasta, situacion, numero, fecha, esc, norm, slug, colorAnio, enlaceBuscador };
+  const Buscaopos = { MESES, MESES_CORTOS, ESTADOS, TIPOS, cargar, expandir, diasHasta, situacion, numero, fecha, esc, norm, slug, colorAnio, enlaceBuscador };
   if (typeof module !== "undefined" && module.exports) module.exports = Buscaopos;
   raiz.Buscaopos = Buscaopos;
 })(typeof window !== "undefined" ? window : globalThis);

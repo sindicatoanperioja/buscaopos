@@ -16,7 +16,7 @@ Buscador: https://sindicatoanperioja.github.io/buscaopos/
   - `navarra_2027_turnos.csv`: Navarra 2027 por turno (libre, reserva y acceso).
   - `convocatorias.csv`: datos comunes de cada convocatoria (plazo de inscripción, fecha de las pruebas, normativa, requisito de idioma, concurso de méritos o concurso-oposición).
   - `requisitos_linguisticos.csv`: lengua cooficial que exige cada comunidad.
-  - `plazas.json` y `plazas.js`: lo que lee el buscador. Se generan, no se editan a mano.
+  - `plazas.json` y `plazas.js`: lo que leen el buscador y el calendario, en formato ligero (cada convocatoria una sola vez; ver `documentacion/esquema-datos.md`). Se generan, no se editan a mano.
   - `resumen_ccaa.csv`: total, estado (el más avanzado) y cuerpos de cada comunidad y año. Se genera a partir de las filas de plazas; no se edita a mano.
 - `documentacion/`: notas por comunidad, fuentes consultadas y el formato de los datos del buscador (`esquema-datos.md`) y notas sobre las convocatorias de 2022 a 2026 (`convocatorias-2022-2026.md`).
 - `herramientas/`: scripts para generar los datos del buscador y la Excel comparativa a partir de los CSV.

@@ -20,4 +20,6 @@ Palabras con un significado fijo en Buscaopos. Valen para los CSV, el código, l
 
 **Situación de una plaza**: lo que ve el usuario en las dos páginas: Prevista (todo lo no convocado; el detalle se guarda en `fase`), Convocada o Convocada con plazo cerrado. Una convocada pasa a plazo cerrado cuando acaba el plazo o cuando su año ya pasó. La calcula `Buscaopos.situacion` según la fecha de hoy. En el calendario, "convocadas" suma las abiertas y las de plazo cerrado.
 
+**Formato ligero**: cómo se guardan `plazas.json` y `plazas.js`: convocatorias, cuerpos y requisitos una sola vez, y cada plaza con su posición en esas tablas. Las páginas nunca lo ven, porque `Buscaopos.cargar()` les entrega las plazas completas. Lo escribe `herramientas/compacto.py`.
+
 **Pieza común**: `buscaopos.js` y `comun.css`, que usan el buscador y el calendario. Toda regla que tenga que dar lo mismo en las dos páginas (carga de datos, situación, números, fechas, colores, enlaces) va ahí y no se copia en cada página.

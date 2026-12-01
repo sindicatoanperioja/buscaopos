@@ -17,6 +17,7 @@ import unicodedata
 from datetime import date
 from pathlib import Path
 
+import compacto
 from resumen import CUERPOS_CORTO, resumir, tabla_situacion, validar
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -148,9 +149,14 @@ def registro(fila, anio, est_fase, cu, codigo, especialidad, idioma, plazas_n, n
     if not requisito and idioma and idioma.lower() != "castellano":
         requisito = idioma
     obs = [x for x in (nota, conv.get("observaciones", "").strip()) if x]
+    propias = list(fuentes)
     if conv.get("enlace") and conv["enlace"] not in fuentes:
         fuentes.insert(0, conv["enlace"].strip())
+    # Lo que necesita el formato ligero: la convocatoria y lo que es propio de la fila
+    ligero = {"conv": conv if conv else None, "nota": nota or None, "fuentes": propias,
+              "req": req_ccaa.get("detalle") or None}
     return {
+        "_ligero": ligero,
         "anio": int(anio),
         "comunidad": comunidad(fila),
         "lista": fila,
@@ -212,11 +218,48 @@ for p in plazas:
         if len(cods) == 1:
             p["codigo"] = next(iter(cods))
 
+# Formato ligero (herramientas/compacto.py): convocatorias, cuerpos y requisitos una sola vez.
+convs, idx_conv, reqs, idx_req, cuerpos_usados = [], {}, [], {}, {}
+plazas_ligeras = []
+for p in plazas:
+    lig = p.pop("_ligero")
+    conv = lig["conv"]
+    if conv is not None and id(conv) not in idx_conv:
+        idx_conv[id(conv)] = len(convs)
+        convs.append({"tipo": p["tipo"], "procedimiento": p["procedimiento"], "normativa": p["normativa"],
+                      "inicio_plazo": p["inicio_plazo"], "fin_plazo": p["fin_plazo"], "fecha_examen": p["fecha_examen"],
+                      "observaciones": conv.get("observaciones", "").strip() or None,
+                      "enlace": conv.get("enlace", "").strip() or None})
+    if lig["req"] is not None and lig["req"] not in idx_req:
+        idx_req[lig["req"]] = len(reqs)
+        reqs.append(lig["req"])
+    if p["cuerpo"]:
+        cuerpos_usados[p["cuerpo"]] = [p["cuerpo_nombre"], p["cuerpo_corto"]]
+    ligera = {k: p[k] for k in compacto.CAMPOS_PROPIOS if p[k] is not None}
+    if conv is not None:
+        ligera["conv"] = idx_conv[id(conv)]
+    if lig["nota"]:
+        ligera["nota"] = lig["nota"]
+    if lig["fuentes"]:
+        ligera["fuentes"] = lig["fuentes"]
+    if lig["req"] is not None:
+        ligera["req"] = idx_req[lig["req"]]
+    plazas_ligeras.append(ligera)
+
 salida = {
     "generado": date.today().isoformat(),
-    "plazas": plazas,
+    "formato": compacto.FORMATO,
+    "cuerpos": dict(sorted(cuerpos_usados.items())),
+    "requisitos": reqs,
+    "convocatorias": convs,
+    "plazas": plazas_ligeras,
 }
-texto = json.dumps(salida, ensure_ascii=False, indent=1)
+# Comprobación: al volver a montar las plazas tiene que salir exactamente lo mismo
+montadas = compacto.expandir(salida)
+distintas = [a["id"] for a, b in zip(montadas, plazas) if a != b]
+if len(montadas) != len(plazas) or distintas:
+    sys.exit(f"El formato ligero pierde datos en {len(distintas)} plazas, por ejemplo {distintas[:3]}")
+texto = compacto.texto(salida)
 (DATOS / "plazas.json").write_text(texto + "\n", encoding="utf-8")
 (DATOS / "plazas.js").write_text(
     "// Generado con herramientas/generar_datos.py. No editar a mano.\n"

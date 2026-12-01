@@ -70,9 +70,61 @@ test("cargar: usa los datos de plazas.js si están", async () => {
 
 test("cargar: si no, los pide al servidor (plan B)", async () => {
   const antes = globalThis.fetch;
-  globalThis.fetch = async (ruta) => ({ ok: true, json: async () => ({ ruta }) });
-  assert.deepEqual(await B.cargar(), { ruta: "datos/plazas.json" });
+  globalThis.fetch = async (ruta) => ({ ok: true, json: async () => ({ ruta, plazas: [] }) });
+  assert.deepEqual(await B.cargar(), { ruta: "datos/plazas.json", plazas: [] });
   globalThis.fetch = async () => ({ ok: false, status: 404 });
   await assert.rejects(B.cargar(), /404/);
   globalThis.fetch = antes;
+});
+
+// ---------- Formato ligero ----------
+const LIGERO = {
+  formato: "compacto",
+  cuerpos: { "0597": ["Maestros", "Maestros"] },
+  requisitos: ["Hay que acreditar el C1 de catalán."],
+  convocatorias: [{ tipo: "ordinaria", procedimiento: "concurso_oposicion", normativa: "RD 276/2007",
+    inicio_plazo: "2026-11-19", fin_plazo: "2026-12-02", fecha_examen: null, observaciones: "Resolución EDF/4211/2026",
+    enlace: "https://web.gencat.cat/x" }],
+  plazas: [
+    { id: "a", anio: 2027, lista: "Cataluña", lista_id: "cataluna", cuerpo: "0597", codigo: "032", especialidad: "Inglés",
+      plazas: 60, estado: "convocada", requisito_linguistico: "Catalán C1", conv: 0, req: 0, nota: "Código PAN" },
+    { id: "b", anio: 2027, lista: "Navarra (euskera)", lista_id: "navarra-euskera", plazas: 10, estado: "previsto",
+      fase: "Anuncio, sin documento", fuentes: ["https://bon.navarra.es"] },
+  ],
+};
+
+test("expandir: monta la plaza completa con su convocatoria", () => {
+  const [a, b] = B.expandir(LIGERO);
+  assert.equal(a.comunidad, "Cataluña");
+  assert.equal(a.cuerpo_nombre, "Maestros");
+  assert.equal(a.fin_plazo, "2026-12-02");
+  assert.equal(a.observaciones, "Código PAN. Resolución EDF/4211/2026.");
+  assert.deepEqual(a.fuentes, ["https://web.gencat.cat/x"]);
+  assert.equal(a.requisito_detalle, "Hay que acreditar el C1 de catalán.");
+  assert.equal(b.comunidad, "Navarra");
+  assert.equal(b.tipo, "ordinaria");
+  assert.equal(b.cuerpo, null);
+  assert.deepEqual(b.fuentes, ["https://bon.navarra.es"]);
+  assert.equal(Object.keys(a).length, 26, "los 26 campos del esquema");
+});
+
+test("expandir: si ya vienen completas, no las toca", () => {
+  const plazas = [{ id: "x" }];
+  assert.equal(B.expandir({ plazas }), plazas);
+});
+
+test("expandir en la página da lo mismo que en Python con los datos reales", (t) => {
+  const { execFileSync } = require("node:child_process");
+  const fs = require("node:fs");
+  const path = require("node:path");
+  const fichero = path.join(__dirname, "datos", "plazas.json");
+  let python;
+  try {
+    python = execFileSync("python", [path.join(__dirname, "herramientas", "compacto.py"), fichero], { maxBuffer: 64 * 1024 * 1024 });
+  } catch {
+    t.skip("No hay Python");
+    return;
+  }
+  const datos = JSON.parse(fs.readFileSync(fichero, "utf-8"));
+  assert.deepEqual(B.expandir(datos), JSON.parse(python.toString("utf-8")).plazas);
 });

@@ -1,6 +1,6 @@
 # Formato de los datos del buscador
 
-El buscador (`index.html`) lee una lista de registros. Hoy la genera `herramientas/generar_datos.py` a partir de los CSV de `datos/` y la deja en `datos/plazas.json` y `datos/plazas.js`. El `.js` es el mismo contenido y sirve para abrir la página con doble clic, sin servidor. Cuando exista el backend, tendrá que devolver este mismo formato y bastará con cambiar la función `cargarDatos()` de `index.html`.
+El buscador (`index.html`) y el calendario leen una lista de registros. Hoy la genera `herramientas/generar_datos.py` a partir de los CSV de `datos/` y la deja en `datos/plazas.json` y `datos/plazas.js`. El `.js` es el mismo contenido y sirve para abrir la página con doble clic, sin servidor. Las dos páginas reciben los registros a través de `Buscaopos.cargar()` (`buscaopos.js`), que siempre entrega el registro completo que se describe aquí. Ese es el contrato: un futuro servidor puede devolverlo tal cual o en el formato ligero del final, y bastará con apuntar `cargar()` a su dirección.
 
 ```json
 {
@@ -63,6 +63,17 @@ Después de tocar un CSV hay que volver a generar los datos:
 ```
 python herramientas/generar_datos.py
 ```
+
+## Formato ligero del fichero
+
+Para que la página cargue antes, `plazas.json` y `plazas.js` no guardan los registros completos, sino un formato ligero (`"formato": "compacto"`). Lo escribe y lo comprueba `herramientas/compacto.py`, y `buscaopos.js` lo vuelve a montar al cargar. Pasó de 7,9 MB a 3,0 MB.
+
+- `cuerpos`: por código, el nombre completo y el corto (`"0590": ["Profesores de Enseñanza Secundaria", "Secundaria"]`).
+- `requisitos`: las explicaciones del requisito de idioma, una vez cada una.
+- `convocatorias`: una por convocatoria, con `tipo`, `procedimiento`, `normativa`, `inicio_plazo`, `fin_plazo`, `fecha_examen`, `observaciones` y `enlace`.
+- `plazas`: una por línea. Llevan tal cual `id`, `anio`, `lista`, `lista_id`, `cuerpo`, `codigo`, `especialidad`, `idioma`, `plazas`, `turnos`, `desglose`, `estado`, `fase` y `requisito_linguistico` (los vacíos no se escriben), más `conv` (posición de su convocatoria), `req` (posición de su requisito), `nota` (su propia nota) y `fuentes` (sus propias fuentes).
+
+Al montar el registro completo: `comunidad` es `lista` sin el paréntesis; el nombre del cuerpo, las fechas, la normativa, el tipo y el procedimiento salen de la convocatoria; `observaciones` es la nota de la plaza seguida del texto de la convocatoria; y `fuentes` empieza por el enlace de la convocatoria si la plaza no lo trae ya. Sin convocatoria, el tipo es ordinaria y el procedimiento, concurso-oposición. El generador se para si al montar los registros no sale exactamente lo mismo que antes de compactarlos.
 
 ## Enlaces con filtros
 
