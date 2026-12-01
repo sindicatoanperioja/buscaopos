@@ -9,50 +9,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="comun.css?v=2026-12-01">
 <style>
-:root{
-  --azul:#1b619c; --azul-profundo:#1b4f7d; --azul-medio:#5b9bce; --azul-cielo:#c6dbec; --azul-niebla:#e4eef6;
-  --verde:#6cb195; --verde-texto:#3d7a62; --verde-niebla:#e6f2ec;
-  --tinta:#334155; --tinta-suave:#64748b; --linea:#d9e4ee;
-  --bg:#f5f8fb; --surface:#ffffff; --sombra:0 1px 2px rgba(27,79,125,.06),0 4px 14px rgba(27,79,125,.06);
-  --gris-niebla:#eef1f4;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --azul:#8dbbe4; --azul-profundo:#c6dbec; --azul-medio:#5b9bce; --azul-cielo:#2a4560; --azul-niebla:#1a2a3a;
-    --verde:#6cb195; --verde-texto:#8fd0b3; --verde-niebla:#1d3a30;
-    --tinta:#e2e8f0; --tinta-suave:#9aa9bb; --linea:#2b3a4a;
-    --bg:#0f161c; --surface:#16202a; --sombra:none; --gris-niebla:#222d38;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --azul:#8dbbe4; --azul-profundo:#c6dbec; --azul-medio:#5b9bce; --azul-cielo:#2a4560; --azul-niebla:#1a2a3a;
-  --verde:#6cb195; --verde-texto:#8fd0b3; --verde-niebla:#1d3a30;
-  --tinta:#e2e8f0; --tinta-suave:#9aa9bb; --linea:#2b3a4a;
-  --bg:#0f161c; --surface:#16202a; --sombra:none; --gris-niebla:#222d38;
-  color-scheme:dark;
-}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
+/* Escala del mapa de calor (solo en esta página) */
 :root{
-  --a2022:#c6dbec; --a2023:#a9cbe6; --a2024:#7cafd9; --a2025:#4b8dc4; --a2026:#1b619c; --a2027:#0f3a5f;
-  --t-ord:#1b619c; --t-est:#6cb195; --t-sin:#0f3a5f;
   --h0:#e4eef6; --h1:#c6dbec; --h2:#8fb9dd; --h3:#5b9bce; --h4:#1b619c; --h5:#0f3a5f;
   --h-osc:#0b2a44;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
-    --a2022:#2a4257; --a2023:#35536e; --a2024:#4f7ca3; --a2025:#6fa3cf; --a2026:#a4cbea; --a2027:#e2eef8;
-    --t-ord:#8dbbe4; --t-est:#6cb195; --t-sin:#e2e8f0;
     --h0:#1a2a3a; --h1:#21405c; --h2:#2c5f8a; --h3:#5b9bce; --h4:#a4cbea; --h5:#e2eef8;
     --h-osc:#0b2a44;
   }
 }
 :root[data-theme="dark"]{
-  --a2022:#2a4257; --a2023:#35536e; --a2024:#4f7ca3; --a2025:#6fa3cf; --a2026:#a4cbea; --a2027:#e2eef8;
-  --t-ord:#8dbbe4; --t-est:#6cb195; --t-sin:#e2e8f0;
   --h0:#1a2a3a; --h1:#21405c; --h2:#2c5f8a; --h3:#5b9bce; --h4:#a4cbea; --h5:#e2eef8;
   --h-osc:#0b2a44;
 }
@@ -192,26 +164,30 @@ td .nada{color:var(--tinta-suave)}
 </main>
 <div id="tip" role="status"></div>
 <script src="datos/plazas.js"></script>
+<script src="buscaopos.js?v=2026-12-01"></script>
 <script>
+(async () => {
+"use strict";
+const B = window.Buscaopos;
 const $ = (s) => document.querySelector(s);
-const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmt = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".");
-const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const MES3 = MESES.map((m) => m.slice(0, 3));
+const { esc, MESES, TIPOS } = B;
+const fmt = B.numero;
+const MES3 = B.MESES_CORTOS;
 // El plazo se mira de septiembre a agosto, porque se convoca en otoño o invierno; el examen, de enero a diciembre.
 const ordenMes = () => (estado.que === "inicio" ? [8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7] : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
 const DIAS_MES = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
-const TIPOS = {
-  ordinaria: { txt: "Ordinaria", color: "--t-ord" },
-  estabilizacion_prueba: { txt: "Estabilización con prueba", color: "--t-est" },
-  estabilizacion_sin_prueba: { txt: "Estabilización sin prueba", color: "--t-sin" },
-};
 
-const PLAZAS = window.BUSCAOPOS_DATOS.plazas;
+let PLAZAS;
+try {
+  PLAZAS = (await B.cargar()).plazas;
+} catch {
+  $("#datos").textContent = "No se han podido cargar los datos.";
+  return;
+}
 const ANIOS = [...new Set(PLAZAS.map((p) => p.anio))].sort();
 const COMUNIDADES = [...new Set(PLAZAS.map((p) => p.comunidad))].sort((a, b) => a.localeCompare(b, "es"));
-const idsCcaa = (c) => [...new Set(PLAZAS.filter((p) => p.comunidad === c).map((p) => p.lista_id))].join(",");
-const enlace = (c, a) => `index.html?anio=${a}&ccaa=${idsCcaa(c)}`;
+const idsCcaa = (c) => [...new Set(PLAZAS.filter((p) => p.comunidad === c).map((p) => p.lista_id))];
+const enlace = (c, a) => B.enlaceBuscador({ anio: a, ccaa: idsCcaa(c) });
 
 const partes = (iso) => { const [a, m, d] = iso.split("-").map(Number); return { a, m: m - 1, d }; };
 // Días desde el inicio del eje, sin contar el año.
@@ -225,7 +201,7 @@ function fechaCurso(n) {
   for (const k of ordenMes()) { if (n < DIAS_MES[k]) return { m: k, d: n + 1 }; n -= DIAS_MES[k]; }
   return { m: 7, d: 31 };
 }
-const fechaLarga = (iso) => { const { a, m, d } = partes(iso); return `${d} de ${MESES[m]} de ${a}`; };
+const fechaLarga = (iso) => B.fecha(iso, { larga: true });
 const mediana = (l) => { const o = l.toSorted((a, b) => a - b), i = o.length >> 1; return o.length % 2 ? o[i] : Math.round((o[i - 1] + o[i]) / 2); };
 
 // Una convocatoria: comunidad, año, fechas y tipo, con sus plazas sumadas.
@@ -275,7 +251,8 @@ function pintarDatos() {
     return { mes, n: n[mes], de: n.reduce((a, b) => a + b, 0) };
   };
   const ini = contar("inicio"), ex = contar("examen");
-  const total = PLAZAS.filter((p) => p.estado !== "previsto").reduce((s, p) => s + (p.plazas || 0), 0);
+  // Convocadas: abiertas y con el plazo ya cerrado, con la misma regla que el buscador
+  const total = PLAZAS.filter((p) => B.situacion(p) !== "previsto").reduce((s, p) => s + (p.plazas || 0), 0);
   $("#datos").innerHTML = `
     <div class="dato"><b>${MESES[ini.mes]}</b><span>es el mes en que más plazos se abren: ${ini.n} de ${ini.de} convocatorias ordinarias</span></div>
     <div class="dato"><b>${MESES[ex.mes]}</b><span>es el mes con más exámenes: ${ex.n} de ${ex.de} con fecha conocida</span></div>
@@ -309,14 +286,14 @@ function pintarTira() {
       // Cada año en su propia altura dentro de la fila: así no se tapan los puntos cercanos.
       const y = y0 + 6 + (ANIOS.indexOf(c.anio) / (ANIOS.length - 1)) * (alto - 12);
       const t = `${esc(c.comunidad)}|${c.anio}|${fechaDe(c)}|${c.plazas}|${c.tipo}|${c.meritos ? 1 : 0}`;
-      svg.push(`<circle class="diana" cx="${px}" cy="${y}" r="10" data-t="${t}"/><circle class="p" cx="${px}" cy="${y}" r="5.5" fill="var(--a${c.anio})" pointer-events="none"/>`);
+      svg.push(`<circle class="diana" cx="${px}" cy="${y}" r="10" data-t="${t}"/><circle class="p" cx="${px}" cy="${y}" r="5.5" fill="${B.colorAnio(c.anio)}" pointer-events="none"/>`);
     });
   });
   const el = $("#tira");
   el.setAttribute("viewBox", `0 0 ${ancho} ${H}`);
   el.setAttribute("height", H);
   el.innerHTML = svg.join("");
-  $("#leyTira").innerHTML = ocupadas.map((a) => `<li><i style="background:var(--a${a})"></i>${a}</li>`).join("") + `<li><i class="raya"></i>Fecha habitual (con tres años o más)</li>`;
+  $("#leyTira").innerHTML = ocupadas.map((a) => `<li><i style="background:${B.colorAnio(a)}"></i>${a}</li>`).join("") + `<li><i class="raya"></i>Fecha habitual (con tres años o más)</li>`;
   $("#tituloTira").textContent = estado.que === "inicio" ? "En qué época del curso abre el plazo" : "En qué meses son los exámenes";
   $("#ayudaTira").textContent = `Cada punto es una convocatoria, colocada en su mes. El color dice para qué año de pruebas es. Las comunidades van de la que ${estado.que === "inicio" ? "abre" : "examina"} antes a la que lo hace más tarde.`;
 }
@@ -417,6 +394,7 @@ pintarDatos();
 pintar();
 pintarAnios();
 pintarCalor();
+})();
 </script>
 </body>
 </html>

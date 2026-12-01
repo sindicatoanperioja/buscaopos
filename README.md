@@ -21,6 +21,7 @@ Buscador: https://sindicatoanperioja.github.io/buscaopos/
 - `documentacion/`: notas por comunidad, fuentes consultadas y el formato de los datos del buscador (`esquema-datos.md`) y notas sobre las convocatorias de 2022 a 2026 (`convocatorias-2022-2026.md`).
 - `herramientas/`: scripts para generar los datos del buscador y la Excel comparativa a partir de los CSV.
 - `calendario.html`: calendario por comunidad y gráficos de plazas. Lee los mismos datos que el buscador.
+- `buscaopos.js` y `comun.css`: la pieza común de las dos páginas. En `buscaopos.js` están la carga de datos (con plan B), la situación de cada plaza (Prevista, Convocada o Plazo cerrado), los números con punto de miles, las fechas, los colores de cada año y el enlace al buscador con filtros; en `comun.css`, la paleta de colores. Si una regla sirve para las dos páginas, va aquí y no copiada en cada una. Al cambiar uno de estos ficheros hay que cambiar también la fecha de `?v=` con la que lo cargan las dos páginas.
 - `img/`: logo.
 
 ## Estados
@@ -51,6 +52,12 @@ Pruebas del resumen:
 
 ```
 python -m unittest discover -s herramientas
+```
+
+Pruebas de la pieza común de las páginas (Node, sin instalar nada):
+
+```
+node --test
 ```
 
 ## Generar la Excel

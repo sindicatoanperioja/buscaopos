@@ -18,4 +18,6 @@ Palabras con un significado fijo en Buscaopos. Valen para los CSV, el código, l
 
 **Lista**: en Navarra, castellano y euskera son dos listas separadas y van en dos filas, como si fueran dos comunidades. Al resumir por comunidad se juntan.
 
-**Previstas, Convocadas, Convocadas con plazo cerrado**: los tres estados que ve el usuario del buscador. Previstas es todo lo no convocado; el detalle se guarda en `fase`.
+**Situación de una plaza**: lo que ve el usuario en las dos páginas: Prevista (todo lo no convocado; el detalle se guarda en `fase`), Convocada o Convocada con plazo cerrado. Una convocada pasa a plazo cerrado cuando acaba el plazo o cuando su año ya pasó. La calcula `Buscaopos.situacion` según la fecha de hoy. En el calendario, "convocadas" suma las abiertas y las de plazo cerrado.
+
+**Pieza común**: `buscaopos.js` y `comun.css`, que usan el buscador y el calendario. Toda regla que tenga que dar lo mismo en las dos páginas (carga de datos, situación, números, fechas, colores, enlaces) va ahí y no se copia en cada página.
