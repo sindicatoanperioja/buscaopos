@@ -17,10 +17,10 @@ La tabla la escribe `herramientas/generar_datos.py` a partir de las filas de pla
 | Andalucía | 7.924 | 2025 | Convocatoria |
 | Madrid | 3.122 | 2025 | Convocatoria |
 | C. Valenciana | 2.496 | 2025 | Convocatoria |
-| Murcia | 2.000 | 2027 | Anuncio |
+| Murcia | 2.158 | 2027 | Acordada en mesa |
 | Galicia | 1.654 | 2025 | Convocatoria |
 | Castilla y León | 1.386 | 2025 | Convocatoria |
-| País Vasco | 1.374 | 2027 | Anuncio |
+| País Vasco | 1.374 | 2027 | Convocatoria |
 | Cataluña | 1.140 | 2027 | Convocatoria |
 | Canarias | 1.127 | 2025 | Convocatoria |
 | Aragón | 1.018 | 2025 | Convocatoria |
